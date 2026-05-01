@@ -41,6 +41,7 @@ function Index() {
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [isRoleRevealed, setIsRoleRevealed] = useState(false);
   const [secretWord, setSecretWord] = useState("");
+  const [secretHint, setSecretHint] = useState("");
 
   const startGame = () => {
     if (impostersCount >= playersCount) {
@@ -48,10 +49,11 @@ function Index() {
       return;
     }
     const words = themes[selectedTheme];
-    const randomWord = words[Math.floor(Math.random() * words.length)];
-    setSecretWord(randomWord);
+    const picked = words[Math.floor(Math.random() * words.length)];
+    setSecretWord(picked.word);
+    setSecretHint(picked.hint);
 
-    let newRoles = Array(playersCount).fill(randomWord);
+    let newRoles = Array(playersCount).fill(picked.word);
     for (let i = 0; i < impostersCount; i++) newRoles[i] = "IMPOSTOR";
     newRoles = newRoles.sort(() => Math.random() - 0.5);
 
