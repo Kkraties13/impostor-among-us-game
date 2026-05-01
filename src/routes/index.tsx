@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type GameState = "setup" | "reveal" | "playing";
+type GameState = "setup" | "reveal" | "playing" | "results";
 
 function Index() {
   const [gameState, setGameState] = useState<GameState>("setup");
@@ -256,16 +256,12 @@ function Index() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <Button
-                  onClick={() => {
-                    if (confirm(`Revelar a palavra secreta? Era: ${secretWord}`)) {
-                      resetGame();
-                    }
-                  }}
+                  onClick={() => setGameState("results")}
                   variant="destructive"
                   size="lg"
                   className="h-14"
                 >
-                  Encerrar / Votar
+                  Encerrar / Revelar
                 </Button>
                 <Button
                   onClick={resetGame}
@@ -276,6 +272,70 @@ function Index() {
                   <RotateCcw className="mr-2" size={18} /> Nova Partida
                 </Button>
               </div>
+            </Card>
+          )}
+
+          {gameState === "results" && (
+            <Card
+              className="p-6 sm:p-8 space-y-6 text-center border-border"
+              style={{ boxShadow: "var(--shadow-card)" }}
+            >
+              <h2 className="text-3xl font-bold">🎭 Fim de Jogo!</h2>
+
+              <div className="space-y-2">
+                <p className="text-muted-foreground uppercase tracking-widest text-xs">
+                  A palavra secreta era
+                </p>
+                <div
+                  className="rounded-xl p-6 font-black text-3xl sm:text-4xl"
+                  style={{
+                    backgroundColor:
+                      "color-mix(in oklab, var(--crew) 20%, transparent)",
+                    color: "var(--crew)",
+                    border: "2px solid var(--crew)",
+                  }}
+                >
+                  {secretWord}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Tema: <strong className="text-foreground">{selectedTheme}</strong>
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <p className="text-muted-foreground uppercase tracking-widest text-xs">
+                  {roles.filter((r) => r === "IMPOSTOR").length === 1
+                    ? "O impostor era"
+                    : "Os impostores eram"}
+                </p>
+                <div className="space-y-2">
+                  {roles.map((role, idx) =>
+                    role === "IMPOSTOR" ? (
+                      <div
+                        key={idx}
+                        className="rounded-lg p-4 font-bold text-xl flex items-center justify-center gap-2"
+                        style={{
+                          backgroundColor:
+                            "color-mix(in oklab, var(--imposter) 20%, transparent)",
+                          color: "var(--imposter)",
+                          border: "2px solid var(--imposter)",
+                        }}
+                      >
+                        <UserX size={20} /> Jogador {idx + 1}
+                      </div>
+                    ) : null,
+                  )}
+                </div>
+              </div>
+
+              <Button
+                onClick={resetGame}
+                size="lg"
+                className="w-full h-14 text-lg"
+                style={{ boxShadow: "var(--shadow-glow)" }}
+              >
+                <RotateCcw className="mr-2" size={18} /> Nova Partida
+              </Button>
             </Card>
           )}
         </main>
