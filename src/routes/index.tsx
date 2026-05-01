@@ -213,10 +213,10 @@ function Index() {
                   </div>
                   {isImposter && (
                     <p className="text-sm text-muted-foreground">
-                      Tema da rodada:{" "}
-                      <strong className="text-foreground">{selectedTheme}</strong>
+                      Sua dica:{" "}
+                      <strong className="text-foreground">{secretHint}</strong>
                       <br />
-                      Tente blefar e descobrir a palavra!
+                      Use a dica para blefar e descobrir a palavra!
                     </p>
                   )}
                   <Button
