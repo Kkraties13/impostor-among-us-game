@@ -29,14 +29,18 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Jogo do Impostor - 100% Grátis" },
+      { name: "description", content: "Vários temas, inúmeras palavras, até 15 jogadores, caos puro e muita diversão" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Jogo do Impostor - 100% Grátis" },
+      { property: "og:description", content: "Vários temas, inúmeras palavras, até 15 jogadores, caos puro e muita diversão" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Jogo do Impostor - 100% Grátis" },
+      { name: "twitter:description", content: "Vários temas, inúmeras palavras, até 15 jogadores, caos puro e muita diversão" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c887dcb5-df80-4825-a1ed-36ab3979162a/id-preview-0c960aaf--e3c7f80f-4a8e-4126-93fc-7faeecd67853.lovable.app-1778974457232.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c887dcb5-df80-4825-a1ed-36ab3979162a/id-preview-0c960aaf--e3c7f80f-4a8e-4126-93fc-7faeecd67853.lovable.app-1778974457232.png" },
     ],
     links: [
       {
