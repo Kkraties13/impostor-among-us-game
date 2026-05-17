@@ -265,6 +265,17 @@ function Index() {
                 Tema da rodada:{" "}
                 <strong className="text-primary">{selectedTheme}</strong>
               </div>
+              <div
+                className="rounded-xl p-5 font-bold text-xl"
+                style={{
+                  backgroundColor:
+                    "color-mix(in oklab, var(--primary) 15%, transparent)",
+                  color: "var(--primary)",
+                  border: "2px solid var(--primary)",
+                }}
+              >
+                🎤 Começa: Jogador {starterIndex + 1}
+              </div>
               <div className="text-left space-y-3 bg-muted/40 p-5 rounded-lg">
                 <p>
                   💬 Façam perguntas uns aos outros relacionadas à palavra secreta.
