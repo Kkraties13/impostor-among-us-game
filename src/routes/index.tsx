@@ -42,6 +42,22 @@ function Index() {
   const [isRoleRevealed, setIsRoleRevealed] = useState(false);
   const [secretWord, setSecretWord] = useState("");
   const [secretHint, setSecretHint] = useState("");
+  const [starterIndex, setStarterIndex] = useState(0);
+
+  const secureRandomInt = (max: number) => {
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      const range = 2 ** 32;
+      const limit = range - (range % max);
+      const buf = new Uint32Array(1);
+      let x: number;
+      do {
+        crypto.getRandomValues(buf);
+        x = buf[0];
+      } while (x >= limit);
+      return x % max;
+    }
+    return Math.floor(Math.random() * max);
+  };
 
   const startGame = () => {
     if (impostersCount >= playersCount) {
@@ -49,14 +65,19 @@ function Index() {
       return;
     }
     const words = themes[selectedTheme];
-    const picked = words[Math.floor(Math.random() * words.length)];
+    const picked = words[secureRandomInt(words.length)];
     setSecretWord(picked.word);
     setSecretHint(picked.hint);
 
-    let newRoles = Array(playersCount).fill(picked.word);
+    const newRoles: string[] = Array(playersCount).fill(picked.word);
     for (let i = 0; i < impostersCount; i++) newRoles[i] = "IMPOSTOR";
-    newRoles = newRoles.sort(() => Math.random() - 0.5);
+    // Fisher-Yates shuffle com RNG criptográfico
+    for (let i = newRoles.length - 1; i > 0; i--) {
+      const j = secureRandomInt(i + 1);
+      [newRoles[i], newRoles[j]] = [newRoles[j], newRoles[i]];
+    }
 
+    setStarterIndex(secureRandomInt(playersCount));
     setRoles(newRoles);
     setCurrentPlayerIndex(0);
     setIsRoleRevealed(false);
