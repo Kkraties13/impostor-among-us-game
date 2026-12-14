@@ -114,7 +114,7 @@ export const themes: Record<string, ThemeWord[]> = {
     { word: "Professor", hint: "Quadro" },
     { word: "Engenheiro", hint: "Cálculo" },
     { word: "Arquiteto", hint: "Maquete" },
-    { word: "Advogado", hint: "Toga" },
+    { word: "Advogado", hint: "Jim Carrey" },
     { word: "Juiz", hint: "Martelo" },
     { word: "Policial", hint: "Sirene" },
     { word: "Bombeiro", hint: "Mangueira" },
